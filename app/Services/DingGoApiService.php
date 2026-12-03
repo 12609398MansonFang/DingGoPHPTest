@@ -6,16 +6,22 @@ use Illuminate\Support\Facades\Http;
 
 class DingGoApiService
 {
-    /**
-     * Create a new class instance.
-     */
-        public function postRequest(string $endpoint, array $parameters = []):array
+    private string $username;
+    private string $key;
+
+    public function __construct(string $username, string $key)
+    {
+        $this->username = $username;
+        $this->key = $key;
+    }
+
+    public function postRequest(string $endpoint, array $parameters = []):array
     {
         $response = Http::baseUrl(config('services.dinggo.base_url'))
                         ->asForm()
                         ->post($endpoint, array_merge ([
-                            'username' => config('services.dinggo.username'),
-                            'key' => config('services.dinggo.key'),
+                            'username' => $this->username,
+                            'key' => $this->key,
                         ], $parameters));
         
         $response->throw();

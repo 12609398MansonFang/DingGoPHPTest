@@ -4,6 +4,7 @@ namespace App\Console\Commands;
 
 use Illuminate\Console\Command;
 use App\Services\DingGoImportService;
+use App\Services\DingGoApiService;
 
 class DingGoImportCommand extends Command
 {
@@ -11,9 +12,25 @@ class DingGoImportCommand extends Command
 
     protected $description = 'Import cars and quotes from DingGo API';
 
-    public function handle(DingGoImportService $importService): int
+    public function handle(): int
     {
         try {
+            $username = $this->ask('DingGo username');
+            $key = $this->secret('DingGo API key');
+
+            $apiService = new DingGoApiService($username, $key);
+
+            $importService = new DingGoImportService($apiService);
+
+            $response = $apiService->postCred();
+
+            if (($response['success'] ?? null) !== 'ok') {
+                $this->error('Invalid credentials.');
+                return self::FAILURE;
+            }
+
+            $importService = new DingGoImportService($apiService);
+
             $this->info('Importing cars...');
 
             $carCount = $importService->importCars();

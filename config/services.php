@@ -37,8 +37,6 @@ return [
 
     'dinggo' => [
         'base_url' => env('DINGGO_API_BASE_URL'),
-        'username' => env('DINGGO_API_USERNAME'),
-        'key' => env('DINGGO_API_KEY'),
     ],
 
 ];
