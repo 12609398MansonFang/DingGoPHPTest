@@ -20,4 +20,6 @@ Route::middleware(DingGoAuth::class)->group(function () {
         ->name('cars.index');
     Route::get('/cars/{carId}/quotes', [CarController::class, 'quotes'])
         ->name('cars.quotes');
+    Route::get('/cars/{carId}/quotes/page', [CarController::class, 'showQuotes'])
+        ->name('cars.quotes.page');
 });

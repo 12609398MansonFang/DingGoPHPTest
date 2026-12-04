@@ -22,5 +22,12 @@ class CarController extends Controller
         return response()->json($car);
     }
 
-    
+    public function showQuotes(string $carId)
+    {
+        $car = Car::with('quotes')->findOrFail($carId);
+
+        return view('cars.quotes', [
+            'car' => $car
+        ]);
+    }    
 }

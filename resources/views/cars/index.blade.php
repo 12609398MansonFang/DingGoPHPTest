@@ -51,13 +51,17 @@
 
     </table>
 
-<dialog id="quotesModal" style="width: 80%; max-width: 800px;">
+<dialog id="quotesModal" style="width: 80%; max-width: 800px; overflow-y: auto;" >
 
     <h2>Repair Quotes</h2>
 
     <h3 id="vehicleDetails"></h3>
 
     <div id="quotesContent"></div>
+
+    <button id="expandButton" type="button" disabled>
+        Expand
+    </button>
 
     <button onclick="document.getElementById('quotesModal').close()">
         Close
@@ -85,10 +89,18 @@
             });
 
             if (!response.ok) {
-                throw new Error('Failed to retrieve quotes.');
+                throw new Error(`HTTP Error: ${response.status}`);
             }
 
             const car = await response.json();
+
+            const expandButton = document.getElementById('expandButton');
+
+            expandButton.onclick = function () {
+                window.location.href = `/cars/${car.CarID}/quotes/page`;
+            };
+
+            expandButton.disabled = false;
 
             details.textContent =
                 `${car.Make} ${car.Model} - ${car.License_plate}`;
@@ -122,7 +134,7 @@
 
         } catch (error) {
             console.error(error);
-            content.textContent = 'Unable to load quotes.';
+            content.textContent = error.message;
         }
     }
 </script>
