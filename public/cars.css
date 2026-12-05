@@ -1,0 +1,138 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+}
+
+.page-container {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.page-header {
+    height: 60px;
+    padding: 0 20px;
+    display: flex;
+    background-color: #F5EBDD;
+    align-items: center;
+    gap: 10px;
+}
+
+.page-header h1 {
+    font-size: 22px;
+    color: #77787A;
+}
+
+.page-header h1 span {
+    color: #E8A84C;
+}
+
+.page-header h2 {
+    font-size: 18px;
+    font-weight: normal;
+    border-left: 1px solid #A89F94;
+    padding-left: 10px;
+}
+
+.page-header form {
+    margin-left: auto;
+}
+
+.page-header button {
+    padding: 10px 16px;
+    background-color: #302B26;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.page-body {
+    display: flex;
+    flex-direction: column;
+    background-color: white;
+    padding: 10px;
+    gap: 10px;
+}
+
+.vehicle-count-container{
+    height: 60px;
+    padding: 0 20px;
+    display: flex;
+    background-color: #FAF6EF;
+    align-items: center;
+}
+
+.vehicle-row-container{
+    flex: 1;
+    padding: 0 20px;
+    display: flex;
+    background-color: #FAF6EF;
+    align-items: center;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: white;
+}
+
+th, td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #E8DCCB;
+}
+
+th {
+    background-color: #F5EBDD;
+}
+
+tbody tr:hover {
+    background-color: #FAF6EF;
+    cursor: pointer;
+}
+
+.quote-popup{
+    width: 80%;
+    max-width: 800px;
+    max-height: 80vh;
+    overflow-y: auto;
+    padding: 25px;
+    background-color: #FEFCF9;
+    border: 1px solid #FEFCF9;
+    border-radius: 8px;
+}
+
+.quotes-popup-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.quotes-popup-header h3{
+    font-size: 16px;
+    color: #57534E;
+    padding: 10px;
+    border-radius: 8px;   
+}
+
+.quotes-popup-buttons {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 15px;
+}
+
+.quotes-popup-buttons button {
+    padding: 10px 24px;
+    background-color: #302B26;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.quotes-popup-buttons button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}

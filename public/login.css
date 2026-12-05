@@ -1,0 +1,77 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+}
+
+/* Page */
+.login-body {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #F5EBDD;
+}
+
+/* Login card */
+.login-card {
+    width: 320px;
+    padding: 40px;
+    border-radius: 10px;
+    background-color: #FAF6EF;
+    text-align: center;
+}
+
+/* Heading */
+.login-card h1 {
+    color: #77787A;
+}
+
+.login-card h1 span {
+    color: #E8A84C;
+}
+
+/* Form layout */
+.login-card-forms {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Textboxes */
+.login-card-forms input {
+    padding: 14px;
+    border: 1px solid #D5CCC0;
+    border-radius: 10px;
+}
+
+.login-card-form-key-container {
+    display: flex;
+    gap: 5px;
+}
+
+.login-card-form-key-container input {
+    flex: 1;
+    min-width: 0;
+    padding: 14px;
+    border: 1px solid #D5CCC0;
+    border-radius: 10px;
+}
+
+.login-card-form-key-container button {
+    width: 60px;
+    background-color: #E8DCCB;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    padding: 10px;
+}
+
+.login-card-forms button[type="submit"] {
+    width: 100%;
+    padding: 14px;
+    background-color: #302B26;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+}

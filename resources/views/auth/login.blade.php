@@ -1,54 +1,51 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ asset('login.css') }}">
     <title>DingGo - Login</title>
 </head>
-    <body>
 
-        <h1>Vehicle Quotes</h1>
-        <p>Sign in with your DingGo credentials.</p>
+<body>
+    <div class="login-body">
+        <div class="login-card">
 
-        @if ($errors->any())
-            <p style="color: red;">
-                {{ $errors->first() }}
-            </p>
-        @endif
+            <h1>Ding<span>Go</span></h1>
+            <p>Cars and Quotes</p>
 
-        <form method="POST" action="{{ route('login.submit') }}">
+            @if ($errors->any())
+                <p style="color: red;">
+                    {{ $errors->first() }}
+                </p>
+            @endif
 
-            @csrf
+            <form class="login-card-forms" method="POST" action="{{ route('login.submit') }}">
 
-            <div>
-                <label for="username">Username</label>
-                <input type="text" id="username"
-                        name="username" required>
-            </div>
+                @csrf
 
-            <div>
-                <label for="key">API Key</label>
-                <input type="password" id="key" name="key" required>
-            </div>
+                <input type="text" id="username" name="username" placeholder="Username" required>
 
-            <div>
-                <label>
-                    <input type="checkbox" onchange="toggleKey()">
-                    Show API Key
-                </label>
-            </div>
+                <div class="login-card-form-key-container">
+                    <input type="password" id="key" name="key" placeholder="API Key" required>
 
-            <button type="submit">Login</button>
+                    <button type="button" onclick="toggleKey()" id="toggle-button"> Show</button>
+                </div>
 
-        </form>
+                <button type="submit"> Sign In</button>
 
-        <script>
-            function toggleKey() {
-                const key = document.getElementById('key');
+            </form>
+        </div>
+    </div>
 
-                key.type = key.type === 'password' ? 'text' : 'password';
-            }
-        </script>
+    <script>
+        function toggleKey() {
+            const key = document.getElementById('key');
 
-    </body>
+            key.type = key.type === 'password' ? 'text' : 'password';
+        }
+    </script>
+</body>
+
 </html>
