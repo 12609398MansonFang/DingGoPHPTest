@@ -3,42 +3,57 @@
 
 <head>
     <meta charset="UTF-8">
-    <title>DingGo - Repair Quotes</title>
+    <link rel="stylesheet" href="{{ asset('quotes.css') }}">
+    <title>DingGo - Quotes</title>
 </head>
 
 <body>
 
-    <a href="{{ route('cars.index') }}">Back to Vehicles</a>
-
-    <h1>Repair Quotes</h1>
-
-    <h2>{{ $car->Make }} {{ $car->Model }}</h2>
-
-    <p>Licence Plate: {{ $car->License_plate }}</p>
-    <p>State: {{ $car->License_state }}</p>
-    <p>Year: {{ $car->Year }}</p>
-    <p>Colour: {{ $car->Color }}</p>
-    <p>VIN: {{ $car->Vin }}</p>
-
-    <h2>Available Quotes ({{ $car->quotes->count() }})</h2>
-
-    @forelse ($car->quotes as $quote)
-
-        <div>
-            <h3>{{ $quote->Repairer }}</h3>
-
-            <p>Price: ${{ number_format($quote->Price, 2) }}</p>
-
-            <p>{{ $quote->Overview_of_work }}</p>
+    <div class="page-container">
+        <div class="page-header">
+            <h1>Ding<span>Go</span></h1>
+            <h2>Quotes</h2>
+            <a href="{{ route('cars.index') }}">Back to Vehicles</a>
+            <form method="POST" action="{{ route('logout') }}">
+                @csrf
+                <button type="submit">Logout</button>
+            </form>
         </div>
+        <div class="page-body">
+            <div class="general-info-container">
+                <span>Licence Plate:</span>
+                <span>{{ $car->License_plate }}</span>
 
-        <hr>
+                <span>Colour:</span>
+                <span>{{ $car->Color }}</span>
 
-    @empty
+                <span>State:</span>
+                <span>{{ $car->License_state }}</span>
 
-        <p>No quotes available.</p>
+                <span>Year:</span>
+                <span>{{ $car->Year }}</span>
+            </div>
+            <div class="vin-info-container">
+                <p>VIN: {{ $car->Vin }}</p>
+            </div>
+            <div class="quote-count-container">
+                <p>Available Quotes ({{ $car->quotes->count() }})</p>
+            </div>
 
-    @endforelse
+            <div class="quote-data-container">
+                @forelse ($car->quotes as $quote)
+                    <div class="quote-data-rows">
+                        <h3>{{ $quote->Repairer }}</h3>
+                        <p>Price: ${{ number_format($quote->Price, 2) }}</p>
+                        <p>{{ $quote->Overview_of_work }}</p>
+                    </div>
+                    <hr>
+                @empty
+                    <p>No quotes available.</p>
+                @endforelse
+            </div>
+        </div>
+    </div>
 
 </body>
 
