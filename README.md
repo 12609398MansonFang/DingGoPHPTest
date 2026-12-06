@@ -145,11 +145,6 @@ Verify that all migrations have been executed successfully.
 docker compose exec app php artisan migrate:status
 ```
 
-All migrations should display a status of Ran.
-
-The database tables, constraints and relationships are created automatically through Laravel migrations.
-
-The supplied `database/schema.sql` file is provided for reference and does not need to be executed separately.
 
 ## Step 8 - Launch the application
 
@@ -157,11 +152,6 @@ Open the following URL in your browser:
 
 http://localhost:8000
 
-Log in using your DingGo API username and key.
-
-Vehicle and repair quote data will automatically be imported upon successful login.
-
-The application is now ready to use.
 
 ## Step 9 - Run automated tests (Optional)
 
