@@ -1,58 +1,184 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+# DingGo PHP Technical Assessment
 
-## About Laravel
+## Prerequisites
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- Git
+- Docker Desktop
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+Ensure Docker Desktop is running before proceeding.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+All terminal commands below are written for Windows PowerShell.
 
-## Learning Laravel
+## Step 0 - Stop existing Docker containers
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+Stop all running Docker containers to avoid port conflicts.
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+Note: This will also stop containers unrelated to this project. Skip this step if ports 8000 and 1433 are already available.
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
-
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
-
-```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+```powershell
+docker ps -q | ForEach-Object { docker stop $_ }
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+Verify that no containers are running.
 
-## Contributing
+```powershell
+docker ps
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+## Step 1 - Create a project directory
 
-## Code of Conduct
+Navigate to your preferred working directory and run:
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+```powershell
+mkdir DingGo
+cd DingGo
+```
 
-## Security Vulnerabilities
+## Step 2 - Clone the repository
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+```powershell
+git clone https://github.com/12609398MansonFang/DingGoPHPTest.git
+cd DingGoPHPTest
+```
 
-## License
+## Step 3 - Configure the environment file
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Create a `.env` file from the provided template.
+
+```powershell
+Copy-Item .env.example .env
+```
+
+Open the `.env` file using a text editor and ensure the following configuration is present.
+
+```ini
+APP_NAME=DingGo
+APP_ENV=local
+APP_KEY=
+APP_DEBUG=false
+APP_URL=http://localhost:8000
+
+DB_CONNECTION=sqlsrv
+DB_HOST=sqlserver
+DB_PORT=1433
+DB_DATABASE=DingGoPHPTest
+DB_USERNAME=sa
+DB_PASSWORD=
+DB_ENCRYPT=yes
+DB_TRUST_SERVER_CERTIFICATE=true
+
+SESSION_DRIVER=file
+CACHE_STORE=file
+QUEUE_CONNECTION=sync
+
+DINGGO_API_BASE_URL=https://app.dev.aws.dinggo.com.au/phptest/
+```
+
+Set `DB_PASSWORD` to a strong password containing uppercase and lowercase letters, numbers and special characters.
+
+Avoid using `$` in the password to prevent Docker Compose variable interpolation issues.
+
+Leave `APP_KEY` empty for now.
+
+Save the `.env` file.
+
+## Step 4 - Build and start Docker containers
+
+```powershell
+docker compose up -d --build
+```
+
+Verify that both containers are running.
+
+```powershell
+docker compose ps -a
+```
+
+Both `app` and `sqlserver` should have a status of Up.
+
+## Step 5 - Generate the Laravel application key
+
+```powershell
+docker compose exec app php artisan key:generate --show
+```
+
+Copy the generated key, including the `base64:` prefix, into the `.env` file.
+
+```ini
+APP_KEY=base64:YOUR_GENERATED_KEY
+```
+
+Save the `.env` file.
+
+Recreate the application container to apply the updated environment variables.
+
+```powershell
+docker compose up -d --force-recreate --no-deps app
+```
+
+## Step 6 - Create the SQL Server database
+
+Check that SQL Server has completed its initialisation.
+
+```powershell
+docker compose logs sqlserver --tail=30
+```
+
+Once SQL Server is ready for client connections, create the database.
+
+```powershell
+docker compose exec sqlserver /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -C -Q "IF DB_ID('DingGoPHPTest') IS NULL CREATE DATABASE [DingGoPHPTest];"
+```
+
+Enter the database password configured in Step 3 when prompted.
+
+## Step 7 - Run database migrations
+
+```powershell
+docker compose exec app php artisan migrate
+```
+
+Verify that all migrations have been executed successfully.
+
+```powershell
+docker compose exec app php artisan migrate:status
+```
+
+All migrations should display a status of Ran.
+
+The database tables, constraints and relationships are created automatically through Laravel migrations.
+
+The supplied `database/schema.sql` file is provided for reference and does not need to be executed separately.
+
+## Step 8 - Launch the application
+
+Open the following URL in your browser:
+
+http://localhost:8000
+
+Log in using your DingGo API username and key.
+
+Vehicle and repair quote data will automatically be imported upon successful login.
+
+The application is now ready to use.
+
+## Step 9 - Run automated tests (Optional)
+
+```powershell
+docker compose exec app php artisan test --filter=DingGoApiServiceTest
+```
+
+## Step 10 - Stop the application
+
+```powershell
+docker compose down
+```
+
+The database is persisted using a Docker volume.
+
+To restart the application:
+
+```powershell
+docker compose up -d
+```
