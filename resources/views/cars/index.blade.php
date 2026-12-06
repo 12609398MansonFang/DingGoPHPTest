@@ -13,10 +13,17 @@
         <div class="page-header">
             <h1>Ding<span>Go</span></h1>
             <h2>Vehicles</h2>
-            <form method="POST" action="{{ route('logout') }}">
-                @csrf
-                <button type="submit">Logout</button>
-            </form>
+            <div class="header-actions">
+                <form method="POST" action="{{ route('data.sync') }}">
+                    @csrf
+                    <button type="submit">Sync Data</button>
+                </form>
+
+                <form method="POST" action="{{ route('logout') }}">
+                    @csrf
+                    <button type="submit">Logout</button>
+                </form>
+            </div>
         </div>
 
         <div class="page-body">
@@ -62,27 +69,26 @@
         </div>
     </div>
 
-<dialog class="quote-popup" id="quotesModal">
+    <dialog class="quote-popup" id="quotesModal">
 
-    <div class="quotes-popup-header">
-        <h2>Repair Quotes</h2>
-        <h3 id="vehicleDetails"></h3>
-    </div>
+        <div class="quotes-popup-header">
+            <h2>Repair Quotes</h2>
+            <h3 id="vehicleDetails"></h3>
+        </div>
 
-    <div id="quotesContent"></div>
+        <div id="quotesContent"></div>
 
-    <div class="quotes-popup-buttons">
-        <button id="expandButton" type="button" disabled>
-            Expand
-        </button>
+        <div class="quotes-popup-buttons">
+            <button id="expandButton" type="button" disabled>
+                Expand
+            </button>
 
-        <button type="button"
-                onclick="document.getElementById('quotesModal').close()">
-            Close
-        </button>
-    </div>
+            <button type="button" onclick="document.getElementById('quotesModal').close()">
+                Close
+            </button>
+        </div>
 
-</dialog>
+    </dialog>
 
     <script>
         async function showQuotes(url) {

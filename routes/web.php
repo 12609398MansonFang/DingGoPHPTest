@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CarController;
 use App\Http\Middleware\DingGoAuth;
+use App\Http\Controllers\SyncController;
 
 Route::get('/', [AuthController::class, 'showLogin'])
     ->name('login');
@@ -22,4 +23,7 @@ Route::middleware(DingGoAuth::class)->group(function () {
         ->name('cars.quotes');
     Route::get('/cars/{carId}/quotes/page', [CarController::class, 'showQuotes'])
         ->name('cars.quotes.page');
+    Route::post('/sync', [SyncController::class, 'sync'])
+        ->middleware('throttle:5,1')
+        ->name('data.sync');
 });

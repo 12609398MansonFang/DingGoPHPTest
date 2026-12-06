@@ -34,8 +34,11 @@ body {
     padding-left: 10px;
 }
 
-.page-header form {
+.header-actions {
     margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 10px;
 }
 
 .page-header button {

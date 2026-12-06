@@ -14,10 +14,17 @@
             <h1>Ding<span>Go</span></h1>
             <h2>Quotes</h2>
             <a href="{{ route('cars.index') }}">Back to Vehicles</a>
-            <form method="POST" action="{{ route('logout') }}">
-                @csrf
-                <button type="submit">Logout</button>
-            </form>
+            <div class="header-actions">
+                <form method="POST" action="{{ route('data.sync') }}">
+                    @csrf
+                    <button type="submit">Sync Data</button>
+                </form>
+
+                <form method="POST" action="{{ route('logout') }}">
+                    @csrf
+                    <button type="submit">Logout</button>
+                </form>
+            </div>
         </div>
         <div class="page-body">
             <div class="general-info-container">
