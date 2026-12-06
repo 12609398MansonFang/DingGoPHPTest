@@ -87,8 +87,6 @@
     <script>
         async function showQuotes(url) {
 
-            console.log(url);
-
             const modal = document.getElementById('quotesModal');
             const details = document.getElementById('vehicleDetails');
             const content = document.getElementById('quotesContent');
