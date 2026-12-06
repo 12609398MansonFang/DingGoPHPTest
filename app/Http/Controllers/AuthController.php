@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Crypt;
 use App\Services\DingGoApiService;
+use App\Services\DingGoImportService;
 
 class AuthController extends Controller
 {
@@ -26,12 +27,24 @@ class AuthController extends Controller
 
         try {
             $apiService = new DingGoApiService($username, $key);
-
             $response = $apiService->postCred();
 
             if (($response['success'] ?? null) !== 'ok') {
                 return back()->withErrors([
                     'login' => 'Invalid credentials.'
+                ]);
+            }
+
+            try {
+                $importService = new DingGoImportService($apiService);
+                $importService->importCars();
+                $importService->importQuotes();
+
+            } catch (\Throwable $e) {
+                report($e);
+
+                return back()->withErrors([
+                    'login' => 'Credentials are valid, but unable to import DingGo data.'
                 ]);
             }
 
