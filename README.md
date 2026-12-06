@@ -14,7 +14,8 @@ All terminal commands below are written for Windows PowerShell.
 
 Stop all running Docker containers to avoid port conflicts.
 
-Note: This will also stop containers unrelated to this project. Skip this step if ports 8000 and 1433 are already available.
+Note: This will also stop containers unrelated to this project.
+Skip this step if ports 8000 and 1433 are already available.
 
 ```powershell
 docker ps -q | ForEach-Object { docker stop $_ }
@@ -38,7 +39,7 @@ cd DingGo
 ## Step 2 - Clone the repository
 
 ```powershell
-git clone https://github.com/12609398MansonFang/DingGoPHPTest.git
+git clone YOUR_GITHUB_REPOSITORY_URL
 cd DingGoPHPTest
 ```
 
@@ -53,6 +54,8 @@ Copy-Item .env.example .env
 Open the `.env` file using a text editor and ensure the following configuration is present.
 
 ```ini
+COMPOSE_PROJECT_NAME=dinggo-assessment
+
 APP_NAME=DingGo
 APP_ENV=local
 APP_KEY=
@@ -75,11 +78,14 @@ QUEUE_CONNECTION=sync
 DINGGO_API_BASE_URL=https://app.dev.aws.dinggo.com.au/phptest/
 ```
 
-Set `DB_PASSWORD` to a strong password containing uppercase and lowercase letters, numbers and special characters.
+Ensure COMPOSE_PROJECT_NAME is unique to this installation.
+If a Docker project with this name already exists, choose a different name to avoid reusing an existing database volume.
+
+Set DB_PASSWORD to a strong password containing uppercase and lowercase letters, numbers and special characters.
 
 Avoid using `$` in the password to prevent Docker Compose variable interpolation issues.
 
-Leave `APP_KEY` empty for now.
+Leave APP_KEY empty for now.
 
 Save the `.env` file.
 
@@ -145,6 +151,11 @@ Verify that all migrations have been executed successfully.
 docker compose exec app php artisan migrate:status
 ```
 
+All migrations should display a status of Ran.
+
+The database tables, constraints and relationships are created automatically through Laravel migrations.
+
+The supplied `database/schema.sql` file is provided for reference and does not need to be executed separately.
 
 ## Step 8 - Launch the application
 
@@ -152,6 +163,11 @@ Open the following URL in your browser:
 
 http://localhost:8000
 
+Log in using your DingGo API username and key.
+
+Vehicle and repair quote data will automatically be imported upon successful login.
+
+The application is now ready to use.
 
 ## Step 9 - Run automated tests (Optional)
 
